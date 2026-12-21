@@ -1,8 +1,8 @@
 # Progress — floorplan
 
 ## Current
-Milestone: M7 — Gate integration (in agent-gates)
-Status: waits for plan 01 and plan 05; nothing left to do in this repository for plan 03
+Milestone: none; plan 03 is done
+Status: M7 was merged in agent-gates on 2026-12-21 (step `floorplan-diff`)
 
 ## Milestones (plan 03 folded in by ADR-001)
 - [x] M0 — Adopt plan 03 (merged 2026-12-18): docs/plan.md, workflow copy, CLAUDE.md, PROGRESS.md, DECISIONS.md (ADR-001)
@@ -11,9 +11,12 @@ Status: waits for plan 01 and plan 05; nothing left to do in this repository for
 - [x] C — Purity (§6) (merged 2026-12-18; ADR-004): per-module `purity` (pure / logging-only / effectful / unknown) and effects `direct`/`via` in the model; viewer colours with a legend that does not rely on colour alone
 - [x] D — Diff and layer rules (§11, merged 2026-12-18; ADR-005; tag v0.3.0 is the owner's): `floorplan.json` (layers, pure, catalog extensions; strict parsing); `Floorplan.Diff` FP001–FP003, FP010–FP013, FP030; `floorplan diff --format text|json|sarif`; golden tests per rule; SARIF 2.1.0 schema validation
 - [x] E — Entry points (§10, merged 2026-12-18; ADR-006; tag v0.4.0 is the owner's): `detector` and `confidence` fields; FP020/FP021; `docs/entry-points.md`
-- [ ] M7 — Gate integration (in agent-gates; waits for plan 01 and plan 05)
+- [x] M7 — Gate integration (in agent-gates, merged there 2026-12-21)
 
 ## Follow-ups (non-blocking review findings, ideas)
+- M7, OWNER: the package name `Floorplan` on nuget.org belongs to somebody else. Choose another one before a release.
+- M7: `analyze` goes on with the output of an earlier build when the build fails. It should end with an error; the gate looks for that itself now.
+- M7: findings name the module only in the message. A property for it would let the gate tell two modules of one file apart.
 - 00 §2 conformance deferred by ADR-001: Fantomas check and `TreatWarningsAsErrors=true` across the existing code.
 - License: left to the owner (TODO.md).
 - A review: `SiteChecks.noBrowser` fails browser tests only when `CI` is set (GitHub Actions sets it); revisit if another CI system is used.
