@@ -1,5 +1,8 @@
 # Floorplan
 
+[![CI](https://github.com/shazmodan/floorplan/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/shazmodan/floorplan/actions/workflows/ci.yml)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/shazmodan)
+
 Floorplan is a code visualizer for .NET solutions, F# first. Rooms are the modules, the openings between
 rooms are the dependencies, and the doors to the outside are the entry and exit points.
 
