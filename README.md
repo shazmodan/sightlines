@@ -134,7 +134,8 @@ solution's folder, with a fingerprint made of the rule and the modules.
 ### `sightlines.json`
 
 An optional file in the solution's folder, or at the top of the repository when Sightlines is run from there; the
-one in the solution's folder is used alone when there are both. `analyze` says which file it applies. Every property is optional; anything Sightlines does not know is an
+one in the solution's folder is used alone when there are both. `analyze` says which file it applies (not with
+`--quiet` or `--silent`). Every property is optional; anything Sightlines does not know is an
 error, not ignored. `*` in a pattern matches any text, dots included.
 
 ```json

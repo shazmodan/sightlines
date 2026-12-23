@@ -147,9 +147,9 @@ Lightweight ADRs, newest first. See docs/00-shared-workflow.md §9.
 - With `--no-build` the assemblies of an earlier build are what was asked for. A restore that fails there is an error only when some project has no assembly, as before.
 - Without `--config`, `analyze` reads the file in the solution's folder, else the one in the current directory when the solution is below that directory. Only one file is read; they are not merged. "Below" is judged by the path as written.
 - `diff` keeps reading the current directory's file wherever the solution is: it says which rules a report uses, and a model can come from another machine. `analyze` would leave out projects of an unrelated solution without a word.
-- `analyze` writes which file it applies to standard error, because the current directory can be any folder, and a file in the solution's folder hides the one above it.
+- `analyze` writes which file it applies to standard error, but not with `--quiet` or `--silent`, which leave out every step. It does so because the current directory can be any folder, and a file in the solution's folder hides the one above it.
 - The model of `--format json` has the same file name. Written into a folder where the configuration is looked for, it is refused as a configuration by the next run. Accepted: skipping it would also skip a configuration with a mistake.
-- Diagnostics on the console escape control characters and mark every line after the first, because the build's output comes from the analyzed repository.
+- Diagnostics on the console escape control characters and mark every line after the first, because the build's output comes from the analyzed repository. This stops commands that have to start a line (`::error::`). Not covered are those that some CI systems may read in the middle of a line (`##[error]`, `##vso[...]`): the build runs the repository's own code, which can do more than that.
 - In a folder of solutions, each solution finds its file by the same rule, so a file in the current directory applies to each solution below it that has none of its own.
 
 **Consequences.** A run that ended with 0 on old assemblies ends with 1 now. A repository with a file at its top, run from there, gets its excludes and catalogs applied by `analyze`, which can change its model.
