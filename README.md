@@ -245,3 +245,7 @@ only on purpose: set `SIGHTLINES_UPDATE_GOLDEN=1` to rewrite them.
 | `src/Sightlines.Cli` | The `sightlines` dotnet tool |
 | `tools/CatalogDiff` | Catalog maintenance |
 | `tests/fixtures` | Small solutions, one per routing and effect style |
+
+## License
+
+[MIT](LICENSE)

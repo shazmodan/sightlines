@@ -18,7 +18,7 @@ Status: M7 was merged in agent-gates on 2026-12-21 (step `floorplan-diff`)
 - M7: `analyze` goes on with the output of an earlier build when the build fails. It should end with an error; the gate looks for that itself now.
 - M7: findings name the module only in the message. A property for it would let the gate tell two modules of one file apart.
 - 00 §2 conformance deferred by ADR-001: Fantomas check and `TreatWarningsAsErrors=true` across the existing code.
-- License: left to the owner (TODO.md).
+- License: MIT, chosen by the owner on 2026-12-23.
 - A review: `SiteChecks.noBrowser` fails browser tests only when `CI` is set (GitHub Actions sets it); revisit if another CI system is used.
 - A review: the console/CSP browser check covers only the routes the tests visit; add a route to the hostile-name test when a view is added.
 - B review: `src/Floorplan.Model/Model.fs` holds one Latin-1 byte (0xB7, "·") in the C4Element Technology comment, already there on main; convert the file to UTF-8 separately.

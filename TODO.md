@@ -9,5 +9,4 @@ Work that is known and not yet done. Remove an item when its branch is merged.
 
 ## Left to the owner
 
-- Publishing the dotnet tool to NuGet.
-- Choosing a license.
+- Publishing the dotnet tool to NuGet: push the first version tag ([docs/publishing.md](docs/publishing.md)).
