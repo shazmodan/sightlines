@@ -48,7 +48,7 @@ let private analyzeLandscape (options: AnalyzeOptions) (found: Sightlines.Projec
 
         if outcome.HadFailures then 1 else 0
 
-/// Exit codes: 0 success, 1 analysis failed or some projects could not be analyzed, 2 usage error.
+/// Exit codes: 0 success, 1 the analysis or the build failed or some projects could not be analyzed, 2 usage error.
 let private analyze (options: AnalyzeOptions) =
     let result =
         use display = new StatusLine.Display(options.Quiet)

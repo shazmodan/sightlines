@@ -62,7 +62,10 @@ type LoadedSolution =
       Skipped: string list
       /// Projects that failed to load or build. The rest are still analyzed (plan risk 10).
       Failures: LoadFailure list
-      /// The build's output, once for the solution, when the build failed and some project was not built.
+      /// The solution was built, rather than only restored (--no-build).
+      Built: bool
+      /// The build's output, once for the solution, when the build failed: projects can then come from an earlier
+      /// build. Of a restore that failed (without a build), only when some project has no assembly.
       BuildOutput: string option }
 
 type LoadError =

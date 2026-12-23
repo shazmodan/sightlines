@@ -543,6 +543,44 @@ let cliTests =
               | Error e -> failtest e
           }
 
+          test "analyze reads sightlines.json in the current directory for a solution below it that has none" {
+              let top = tempDir ()
+              let folder = Path.Combine(top, "src", "App")
+              Directory.CreateDirectory folder |> ignore
+              let sln = Path.Combine(folder, "App.slnx")
+              File.WriteAllText(sln, "<Solution />")
+              File.WriteAllText(Path.Combine(top, "sightlines.json"), """{ "exclude": ["Top"], "catalogs": ["rules/extra.json"] }""")
+
+              let said = ResizeArray<string>()
+
+              let configured (current: string) (path: string) =
+                  match Sightlines.Cli.Pipeline.withConfigIn current said.Add { Sightlines.Cli.Options.defaults with Path = Some path } with
+                  | Ok o -> o
+                  | Error e -> failtest e
+
+              for path in [ sln; folder ] do
+                  let o = configured top path
+                  Expect.equal o.Exclude [ "Top" ] $"the file of the current directory applies to {path}"
+                  Expect.equal o.Catalogs [ Path.GetFullPath(Path.Combine(top, "rules", "extra.json")) ] "catalogs stay relative to the file"
+
+              Expect.equal (configured (top + string Path.DirectorySeparatorChar) sln).Exclude [ "Top" ] "a trailing separator changes nothing"
+
+              // A solution elsewhere, also in a folder whose name only starts the same, is none of that file's business.
+              let sibling = top + "-other"
+              Directory.CreateDirectory sibling |> ignore
+
+              try
+                  for path in [ tempDir (); sibling ] do
+                      Expect.isEmpty (configured top path).Exclude $"not applied to {path}"
+              finally
+                  Directory.Delete(sibling, true)
+
+              File.WriteAllText(Path.Combine(folder, "sightlines.json"), """{ "exclude": ["Own"] }""")
+              Expect.equal (configured top sln).Exclude [ "Own" ] "the file in the solution's folder comes first, alone"
+              Expect.stringContains said[0] (Path.Combine(top, "sightlines.json")) "says which file applies"
+              Expect.stringContains said[said.Count - 1] (Path.Combine(folder, "sightlines.json")) "also when it hides the other"
+          }
+
           test "analyze --config names the file; a bad one is an error, and no file is no change" {
               let dir = tempDir ()
               let bad = Path.Combine(dir, "custom.json")

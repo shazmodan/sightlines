@@ -72,7 +72,8 @@ sightlines analyze <path/to/folder>       a folder of solutions, analyzed as one
       [--format site|json]           default site; json writes the analysis model
       [--single-file]                one self-contained HTML file (without workspace.dsl)
       [--catalog <file>]             additional catalog rules, e.g. an in-house library as a boundary
-      [--config <file>]              sightlines.json (below); default: the one in the solution's folder, if any
+      [--config <file>]              sightlines.json (below); default: the one in the solution's folder,
+                                     else in the current directory if the solution is below it
       [--show <category,...>]        include categories hidden by default (environment, nondeterminism)
       [--no-build]
       [--restore]                    packages are always restored (by the build, or alone with --no-build)
@@ -101,7 +102,8 @@ as untrusted. It refuses a model of another schema version (exit code 2) with a 
 Source links are made only for files under the solution's folder, and only to an `https:` URL.
 
 The website is plain HTML, CSS and JavaScript with no network access; it opens by double-clicking `index.html`.
-The exit code is 1 when some project could not be analyzed; the others are still reported.
+The exit code is 1 when the build failed or some project could not be analyzed; the others are still reported.
+After a failed build, results can come from an earlier build, and an error in the output says so.
 
 While it runs, Sightlines writes each step to stderr with the time since the start: each project built, loaded,
 compiled and analyzed. On a terminal, a spinner line under the steps shows how long the current one has taken.
@@ -131,7 +133,8 @@ solution's folder, with a fingerprint made of the rule and the modules.
 
 ### `sightlines.json`
 
-An optional file in the solution's folder. Every property is optional; anything Sightlines does not know is an
+An optional file in the solution's folder, or at the top of the repository when Sightlines is run from there; the
+one in the solution's folder is used alone when there are both. `analyze` says which file it applies. Every property is optional; anything Sightlines does not know is an
 error, not ignored. `*` in a pattern matches any text, dots included.
 
 ```json

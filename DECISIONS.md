@@ -136,3 +136,22 @@ Lightweight ADRs, newest first. See docs/00-shared-workflow.md §9.
 **Consequences.** A `floorplan.json` or `floorplan.landscape.json` has to be renamed by hand, or its rules are not applied. The step `floorplan-diff` in agent-gates runs `dotnet floorplan` and has to follow before it works with this version.
 
 **Deviation from plan:** yes (the plans name the tool Floorplan).
+
+## ADR-008 — `analyze` fails with its build, and finds `sightlines.json` at the top of the repository (2026-12-23)
+
+**Context.** When the build failed but an earlier one had left an assembly for every project, `analyze` reported the old code and ended with 0. And `analyze` looked for `sightlines.json` only in the solution's folder, while `diff` also looks in the current directory (ADR-005), so the `exclude` and `catalogs` of a file at the top of a repository were left out. Both were found with the gate step in agent-gates.
+
+**Decision.**
+- A failed build always gives the error diagnostic `build-failed` and exit code 1. The model or site is still written, as when some project is not built (plan risk 10), and the message says that results can be out of date.
+- This also holds when only a project that is left out (a test project, `--exclude`) does not build: which assemblies are of this build is not known.
+- With `--no-build` the assemblies of an earlier build are what was asked for. A restore that fails there is an error only when some project has no assembly, as before.
+- Without `--config`, `analyze` reads the file in the solution's folder, else the one in the current directory when the solution is below that directory. Only one file is read; they are not merged. "Below" is judged by the path as written.
+- `diff` keeps reading the current directory's file wherever the solution is: it says which rules a report uses, and a model can come from another machine. `analyze` would leave out projects of an unrelated solution without a word.
+- `analyze` writes which file it applies to standard error, because the current directory can be any folder, and a file in the solution's folder hides the one above it.
+- The model of `--format json` has the same file name. Written into a folder where the configuration is looked for, it is refused as a configuration by the next run. Accepted: skipping it would also skip a configuration with a mistake.
+- Diagnostics on the console escape control characters and mark every line after the first, because the build's output comes from the analyzed repository.
+- In a folder of solutions, each solution finds its file by the same rule, so a file in the current directory applies to each solution below it that has none of its own.
+
+**Consequences.** A run that ended with 0 on old assemblies ends with 1 now. A repository with a file at its top, run from there, gets its excludes and catalogs applied by `analyze`, which can change its model.
+
+**Deviation from plan:** no.
