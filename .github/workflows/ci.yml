@@ -38,7 +38,8 @@ jobs:
       - name: Install and run the packed tool
         shell: bash
         run: |
-          dotnet tool install Sightlines --tool-path artifacts/tool --add-source artifacts/nupkg --version 0.1.0
+          # Only from the folder of the package: nuget.org has a published 0.1.0 too, which could be taken instead.
+          dotnet tool install Sightlines --tool-path artifacts/tool --source artifacts/nupkg --version 0.1.0
           artifacts/tool/sightlines --version
           artifacts/tool/sightlines analyze tests/fixtures/Routing/Routing.slnx --no-cache -o artifacts/site
           test -f artifacts/site/index.html
