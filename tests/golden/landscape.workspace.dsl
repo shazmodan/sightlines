@@ -1,4 +1,4 @@
-workspace "Landscape" "Landscape, derived by Floorplan from its code" {
+workspace "Landscape" "Landscape, derived by Sightlines from its code" {
     model {
         !impliedRelationships "com.structurizr.model.CreateImpliedRelationshipsUnlessSameRelationshipExistsStrategy"
         system_billing = softwareSystem "Billing" "The Billing solution: 1 applications in 1 projects" {
@@ -39,7 +39,7 @@ workspace "Landscape" "Landscape, derived by Floorplan from its code" {
     }
 
     views {
-        // Each view is laid out as on Floorplan's website: the positions are in workspace.json beside this file,
+        // Each view is laid out as on the Sightlines website: the positions are in workspace.json beside this file,
         // which Structurizr Lite merges in. Without it, add `autoLayout` to a view.
         systemLandscape "context" {
             include system_billing system_orders system_shipping external_database_db_internal_5432_ledger external_database_stock_db_internal_stock external_folder__srv_exchange person_user

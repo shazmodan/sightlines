@@ -5,7 +5,7 @@
     {
       "tool": {
         "driver": {
-          "name": "floorplan",
+          "name": "sightlines",
           "version": "1.2.3",
           "rules": [
             {
@@ -42,7 +42,7 @@
               "id": "FP010",
               "name": "LayerViolation",
               "shortDescription": {
-                "text": "A new dependency breaks a layer rule of floorplan.json."
+                "text": "A new dependency breaks a layer rule of sightlines.json."
               },
               "defaultConfiguration": {
                 "level": "error"
@@ -72,7 +72,7 @@
               "id": "FP013",
               "name": "EffectInPureModule",
               "shortDescription": {
-                "text": "A module that floorplan.json declares pure has an effect."
+                "text": "A module that sightlines.json declares pure has an effect."
               },
               "defaultConfiguration": {
                 "level": "error"
@@ -130,7 +130,7 @@
             }
           ],
           "partialFingerprints": {
-            "floorplanFingerprint/v1": "cae2e99063bef9d01d430eac90c9e26d"
+            "sightlinesFingerprint/v1": "cae2e99063bef9d01d430eac90c9e26d"
           }
         },
         {
@@ -151,7 +151,7 @@
             }
           ],
           "partialFingerprints": {
-            "floorplanFingerprint/v1": "51f61e577ebc8e46f28b1e990cfb5fa7"
+            "sightlinesFingerprint/v1": "51f61e577ebc8e46f28b1e990cfb5fa7"
           }
         },
         {
@@ -172,7 +172,7 @@
             }
           ],
           "partialFingerprints": {
-            "floorplanFingerprint/v1": "f9f132c91d10be6095d0f03166892f58"
+            "sightlinesFingerprint/v1": "f9f132c91d10be6095d0f03166892f58"
           }
         },
         {
@@ -180,7 +180,7 @@
           "ruleIndex": 6,
           "level": "error",
           "message": {
-            "text": "Shop.Domain.Pricing is declared pure in floorplan.json but is effectful: nondeterminism (direct)."
+            "text": "Shop.Domain.Pricing is declared pure in sightlines.json but is effectful: nondeterminism (direct)."
           },
           "locations": [
             {
@@ -193,7 +193,7 @@
             }
           ],
           "partialFingerprints": {
-            "floorplanFingerprint/v1": "b78ae8e3b517009beb1f21788ec0f0f4"
+            "sightlinesFingerprint/v1": "b78ae8e3b517009beb1f21788ec0f0f4"
           }
         }
       ]

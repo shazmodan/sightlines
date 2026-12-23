@@ -16,7 +16,7 @@ namespace Shipping.Worker
     {
         private static readonly HttpClient Http = new();
 
-        // api.example.com names no system; floorplan.landscape.json maps it to Orders.
+        // api.example.com names no system; sightlines.landscape.json maps it to Orders.
         public static void Delivered(string id)
         {
             Http.PutAsync("https://api.example.com/orders/" + id + "/delivered", null).GetAwaiter().GetResult();

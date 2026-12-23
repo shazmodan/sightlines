@@ -1,4 +1,4 @@
-workspace "Shop" "Shop, derived by Floorplan from its code" {
+workspace "Shop" "Shop, derived by Sightlines from its code" {
     model {
         !impliedRelationships "com.structurizr.model.CreateImpliedRelationshipsUnlessSameRelationshipExistsStrategy"
         system = softwareSystem "Shop" "The Shop solution: 2 applications in 5 projects" {
@@ -56,7 +56,7 @@ workspace "Shop" "Shop, derived by Floorplan from its code" {
     }
 
     views {
-        // Each view is laid out as on Floorplan's website: the positions are in workspace.json beside this file,
+        // Each view is laid out as on the Sightlines website: the positions are in workspace.json beside this file,
         // which Structurizr Lite merges in. Without it, add `autoLayout` to a view.
         systemContext system "context" {
             include system external_filesystem external_http_prices_example_org external_processes person_user

@@ -1,6 +1,6 @@
 # Updating the boundary catalog for a new .NET version
 
-.NET ships one major version per year in November. Floorplan handles versions it does not know yet by using the
+.NET ships one major version per year in November. Sightlines handles versions it does not know yet by using the
 newest catalog and saying so (plan section 8.2), so a catalog update is never urgent, but it should follow each
 release. This is the procedure of plan section 8.3, as it was carried out for .NET 11 on 2026-11-15.
 
@@ -26,14 +26,14 @@ The report lists every public member added or removed in the watched namespaces 
 ## 3. Write the delta catalog
 
 Review the uncovered members. Add a rule for each side-effect, request source or handler registration to
-`src/Floorplan.Catalog/drafts/net<version>.json`, which `extends` the previous catalog. A rule with the id of an
+`src/Sightlines.Catalog/drafts/net<version>.json`, which `extends` the previous catalog. A rule with the id of an
 inherited rule replaces it, which is how a member list is extended. Most new API is not a primitive: types and
 options, compression codecs, diagnostics listeners.
 
 Check the draft with the same diff:
 
 ```
-dotnet run --project tools/CatalogDiff -- --old 10.0.15 --new 11.0.0 --catalog-file src/Floorplan.Catalog/drafts/net11.0.json
+dotnet run --project tools/CatalogDiff -- --old 10.0.15 --new 11.0.0 --catalog-file src/Sightlines.Catalog/drafts/net11.0.json
 ```
 
 The review can also reveal gaps that predate the new version. For .NET 11 it found that zip archives on disk

@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>sightlines</AssemblyName>
+    <RootNamespace>Sightlines.Cli</RootNamespace>
+    <Description>Sightlines: a code visualizer for .NET solutions, F# first. Shows the module graph, the entry points and the exit points of a solution as a static website.</Description>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>sightlines</ToolCommandName>
+    <PackageId>Sightlines</PackageId>
+    <PackageTags>fsharp;dotnet;architecture;visualization;static-analysis</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <!-- Run on the newest installed runtime, so MSBuild evaluation uses the newest SDK (plan section 8.1). -->
+    <RollForward>LatestMajor</RollForward>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Options.fs" />
+    <Compile Include="StatusLine.fs" />
+    <Compile Include="SolutionProcess.fs" />
+    <Compile Include="Pipeline.fs" />
+    <Compile Include="Program.fs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" Condition="Exists('..\..\README.md')" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Argu" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Sightlines.Model\Sightlines.Model.fsproj" />
+    <ProjectReference Include="..\Sightlines.Diff\Sightlines.Diff.fsproj" />
+    <ProjectReference Include="..\Sightlines.ProjectLoading\Sightlines.ProjectLoading.fsproj" />
+    <ProjectReference Include="..\Sightlines.Structure\Sightlines.Structure.fsproj" />
+    <ProjectReference Include="..\Sightlines.Structure.FSharp\Sightlines.Structure.FSharp.fsproj" />
+    <ProjectReference Include="..\Sightlines.Structure.CSharp\Sightlines.Structure.CSharp.fsproj" />
+    <ProjectReference Include="..\Sightlines.IL.Codegen.FSharp\Sightlines.IL.Codegen.FSharp.fsproj" />
+    <ProjectReference Include="..\Sightlines.IL.Codegen.CSharp\Sightlines.IL.Codegen.CSharp.fsproj" />
+    <ProjectReference Include="..\Sightlines.Analysis\Sightlines.Analysis.fsproj" />
+    <ProjectReference Include="..\Sightlines.Layout\Sightlines.Layout.fsproj" />
+    <ProjectReference Include="..\Sightlines.Architecture\Sightlines.Architecture.fsproj" />
+    <ProjectReference Include="..\Sightlines.Rendering\Sightlines.Rendering.fsproj" />
+  </ItemGroup>
+</Project>

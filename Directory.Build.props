@@ -8,7 +8,7 @@
     <WarnOn>3390;$(WarnOn)</WarnOn>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <Version>0.1.0</Version>
-    <Authors>Floorplan contributors</Authors>
+    <Authors>Sightlines contributors</Authors>
   </PropertyGroup>
   <ItemGroup Condition="'$(MSBuildProjectExtension)' == '.fsproj'">
     <PackageReference Include="FSharp.Core" />

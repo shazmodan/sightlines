@@ -1,4 +1,4 @@
-# Progress — floorplan
+# Progress — sightlines
 
 ## Current
 Milestone: none; plan 03 is done
@@ -14,7 +14,7 @@ Status: M7 was merged in agent-gates on 2026-12-21 (step `floorplan-diff`)
 - [x] M7 — Gate integration (in agent-gates, merged there 2026-12-21)
 
 ## Follow-ups (non-blocking review findings, ideas)
-- M7, OWNER: the package name `Floorplan` on nuget.org belongs to somebody else. Choose another one before a release.
+- Renamed from Floorplan to Sightlines on 2026-12-23 (ADR-007). The step `floorplan-diff` of agent-gates still runs `dotnet floorplan` and reads `floorplan.json`: it has to follow.
 - M7: `analyze` goes on with the output of an earlier build when the build fails. It should end with an error; the gate looks for that itself now.
 - M7: findings name the module only in the message. A property for it would let the gate tell two modules of one file apart.
 - 00 §2 conformance deferred by ADR-001: Fantomas check and `TreatWarningsAsErrors=true` across the existing code.
@@ -32,5 +32,5 @@ Status: M7 was merged in agent-gates on 2026-12-21 (step `floorplan-diff`)
 - B review: `render` reads models of schema 5 only; when the schema gets a new major, decide whether to read the previous one (migration).
 
 ## Notes for the next session
-- Tests: `dotnet build Floorplan.slnx -c Release` then `dotnet run --project tests/Floorplan.Tests -c Release --no-build -- --summary` (Expecto).
-- Browser tests use Chromium through `tests/Floorplan.Tests/Browser.fs` and are skipped when it is absent.
+- Tests: `dotnet build Sightlines.slnx -c Release` then `dotnet run --project tests/Sightlines.Tests -c Release --no-build -- --summary` (Expecto).
+- Browser tests use Chromium through `tests/Sightlines.Tests/Browser.fs` and are skipped when it is absent.

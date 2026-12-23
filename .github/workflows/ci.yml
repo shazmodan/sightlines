@@ -13,7 +13,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     env:
       DOTNET_NOLOGO: "1"
-      FLOORPLAN_CACHE: ${{ github.workspace }}/.floorplan-cache
+      SIGHTLINES_CACHE: ${{ github.workspace }}/.sightlines-cache
     steps:
       - uses: actions/checkout@v7
 
@@ -25,28 +25,28 @@ jobs:
             10.0.x
 
       - name: Build
-        run: dotnet build Floorplan.slnx -c Release
+        run: dotnet build Sightlines.slnx -c Release
 
       # Includes golden files, the architecture rules (sections 3.5 and 9) and, where a Chromium browser is
       # installed, the website smoke tests.
       - name: Test
-        run: dotnet run --project tests/Floorplan.Tests -c Release --no-build -- --summary
+        run: dotnet run --project tests/Sightlines.Tests -c Release --no-build -- --summary
 
       - name: Pack the dotnet tool
-        run: dotnet pack src/Floorplan.Cli -c Release -o artifacts/nupkg
+        run: dotnet pack src/Sightlines.Cli -c Release -o artifacts/nupkg
 
       - name: Install and run the packed tool
         shell: bash
         run: |
-          dotnet tool install Floorplan --tool-path artifacts/tool --add-source artifacts/nupkg --version 0.1.0
-          artifacts/tool/floorplan --version
-          artifacts/tool/floorplan analyze tests/fixtures/Routing/Routing.slnx --no-cache -o artifacts/site
+          dotnet tool install Sightlines --tool-path artifacts/tool --add-source artifacts/nupkg --version 0.1.0
+          artifacts/tool/sightlines --version
+          artifacts/tool/sightlines analyze tests/fixtures/Routing/Routing.slnx --no-cache -o artifacts/site
           test -f artifacts/site/index.html
 
       - uses: actions/upload-artifact@v7
         if: matrix.os == 'ubuntu-latest'
         with:
-          name: floorplan-tool
+          name: sightlines-tool
           path: |
             artifacts/nupkg/*.nupkg
             artifacts/site

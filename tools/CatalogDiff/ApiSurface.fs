@@ -4,7 +4,7 @@ module CatalogDiff.ApiSurface
 open System
 open System.IO
 open Mono.Cecil
-open Floorplan.IL
+open Sightlines.IL
 
 /// Namespaces whose API can contain new primitives.
 let watched =

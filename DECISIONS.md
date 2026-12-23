@@ -121,3 +121,18 @@ Lightweight ADRs, newest first. See docs/00-shared-workflow.md §9.
 **Consequences.** Plan 05 can show new and removed routes in pull requests. A detector a catalog rule describes keeps its name when the catalog grows. Renaming a detector changes models and diff messages, not fingerprints (FP020/FP021 fingerprints do not include the detector). Fingerprint inputs are now length-prefixed per key, so keys holding a newline cannot collide; this changes every rule's fingerprint once, before any consumer (plan 05) stores them. Messages in the JSON and SARIF reports are escaped like the text report's (control and format characters), and a detector that is not a short lower-case name is shown as `unknown` in FP020.
 
 **Deviation from plan:** yes (more detector names than §10's table; no separate `middleware` detector; a route-literal with a verb but no complete route is medium, not split further; MinimalApi/Hosted/Console fixtures live under `tests/fixtures/Routing`).
+
+## ADR-007 — Floorplan is called Sightlines (2026-12-23)
+
+**Context.** The package name `Floorplan` on nuget.org belongs to somebody else, so the tool could not be released under it. The owner chose Sightlines.
+
+**Decision.**
+- One name everywhere: package `Sightlines`, command `sightlines`, projects and namespaces `Sightlines.*`, configuration `sightlines.json` and `sightlines.landscape.json`, output `sightlines-out`, `sightlines.json` and `sightlines.html`, environment variables `SIGHTLINES_*`, cache folder, SARIF driver name and `partialFingerprints["sightlinesFingerprint/v1"]`, and the globals and storage keys of the website.
+- The old names are not read any more: nothing was released under them.
+- The GitHub repository becomes `shazmodan/sightlines` before this change is merged, so that the links in the README work. GitHub redirects the old address.
+- The rule ids (`FP001` and so on), the values of the fingerprints and the schema version stay: models written before the rename are still read.
+- Earlier decisions, the plans in `docs` and `floorplan-implementation-plan.md` are history and keep the old name. Read their paths and commands with the new one.
+
+**Consequences.** A `floorplan.json` or `floorplan.landscape.json` has to be renamed by hand, or its rules are not applied. The step `floorplan-diff` in agent-gates runs `dotnet floorplan` and has to follow before it works with this version.
+
+**Deviation from plan:** yes (the plans name the tool Floorplan).

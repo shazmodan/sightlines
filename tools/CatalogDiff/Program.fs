@@ -3,13 +3,13 @@
 ///
 ///     dotnet run --project tools/CatalogDiff -- --old 10.0.15 --new 11.0.0 [--catalog net10.0] [--out diff.md]
 ///     dotnet run --project tools/CatalogDiff -- --old-dir <ref folder> --new-dir <ref folder> ...
-///     ... --catalog-file src/Floorplan.Catalog/drafts/net11.0.json   (check a draft delta)
+///     ... --catalog-file src/Sightlines.Catalog/drafts/net11.0.json   (check a draft delta)
 module CatalogDiff.Program
 
 open System
 open System.IO
 open System.Text
-open Floorplan.Catalog
+open Sightlines.Catalog
 
 type private Args =
     { Old: string list
@@ -21,7 +21,7 @@ type private Args =
       Out: string option }
 
 let private parse (argv: string[]) =
-    let cache = Path.Combine(Path.GetTempPath(), "floorplan-catalogdiff")
+    let cache = Path.Combine(Path.GetTempPath(), "sightlines-catalogdiff")
     let value (name: string) = argv |> Array.tryFindIndex ((=) name) |> Option.map (fun i -> argv[i + 1])
     let values (name: string) = argv |> Array.indexed |> Array.filter (fun (_, a) -> a = name) |> Array.map (fun (i, _) -> argv[i + 1]) |> Array.toList
 

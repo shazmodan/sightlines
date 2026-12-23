@@ -1,4 +1,4 @@
-workspace "CSharp" "CSharp, derived by Floorplan from its code" {
+workspace "CSharp" "CSharp, derived by Sightlines from its code" {
     model {
         !impliedRelationships "com.structurizr.model.CreateImpliedRelationshipsUnlessSameRelationshipExistsStrategy"
         system = softwareSystem "CSharp" "The CSharp solution: 21 applications in 21 projects" {
@@ -404,7 +404,7 @@ workspace "CSharp" "CSharp, derived by Floorplan from its code" {
     }
 
     views {
-        // Each view is laid out as on Floorplan's website: the positions are in workspace.json beside this file,
+        // Each view is laid out as on the Sightlines website: the positions are in workspace.json beside this file,
         // which Structurizr Lite merges in. Without it, add `autoLayout` to a view.
         systemContext system "context" {
             include system external_database external_filesystem external_http external_http_agent_4317 external_http_api_example_org external_http_api_github_com external_http_billing external_http_collector_4317 external_http_collector_4318 external_http_inventory external_http_payments_example_org external_http_pricing external_http_shipping external_http_status_example_org external_http_zipkin_9411 external_library_Amazon_DynamoDBv2 external_library_Amazon_S3 external_library_Amazon_SQS external_library_Azure_Messaging_ServiceBus external_library_Azure_Monitor_OpenTelemetry_AspNetCore external_library_Azure_Storage_Blobs external_library_Confluent_Kafka external_library_CoreWCF external_library_Dapr external_library_Elastic_Clients_Elasticsearch external_library_Grpc_Core external_library_MailKit external_library_MassTransit external_library_Microsoft_AspNetCore_SignalR_Client external_library_Microsoft_Azure_Cosmos external_library_Microsoft_Azure_Functions_Worker external_library_Microsoft_Azure_WebJobs external_library_Microsoft_EntityFrameworkCore external_library_MongoDB_Driver external_library_NServiceBus external_library_OpenTelemetry external_library_Orleans external_library_RabbitMQ_Client external_library_SendGrid external_library_SolaceSystems_Solclient_Messaging external_library_StackExchange_Redis external_native external_network external_processes person_user

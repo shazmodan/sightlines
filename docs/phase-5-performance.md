@@ -20,7 +20,7 @@ inside the F# compiler service) and are hidden by default; the 55 shown are the 
 
 ## Caching
 
-Both caches live in `FLOORPLAN_CACHE`, by default the user's local application data folder; `--no-cache`
+Both caches live in `SIGHTLINES_CACHE`, by default the user's local application data folder; `--no-cache`
 turns them off.
 
 | Cache | Key | Effect on the four-project solution |

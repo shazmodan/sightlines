@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>The C4 model of an analyzed solution, derived from the analysis model (docs/c4-plan.md).</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Databases.fs" />
+    <Compile Include="C4.fs" />
+    <Compile Include="Landscape.fs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Sightlines.Model\Sightlines.Model.fsproj" />
+    <ProjectReference Include="..\Sightlines.Layout\Sightlines.Layout.fsproj" />
+  </ItemGroup>
+</Project>
