@@ -50,7 +50,7 @@ type AnalyzeArgs =
             | Single_File -> "write the website as one self-contained HTML file."
             | Catalog _ -> "additional boundary catalog rules (JSON)."
             | Config _ ->
-                "sightlines.json to read: projects to exclude and catalog files to add. Default: sightlines.json in the solution's folder, if there is one."
+                "sightlines.json to read: projects to exclude and catalog files to add. Default: the one in the solution's folder, else in the current directory if the solution is below it, if there is one."
             | Show _ -> "show categories hidden by default (comma-separated, e.g. environment,nondeterminism)."
             | No_Build -> "do not build; analyze the assemblies already built."
             | Restore ->
@@ -127,7 +127,7 @@ type AnalyzeOptions =
       Format: OutputFormat
       SingleFile: bool
       Catalogs: string list
-      /// sightlines.json to read, when given; else the one in the solution's folder, if any.
+      /// sightlines.json to read, when given; else the one Pipeline.withConfigIn finds, if any.
       Config: string option
       Show: EffectCategory list
       Build: bool

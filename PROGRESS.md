@@ -15,7 +15,9 @@ Status: M7 was merged in agent-gates on 2026-12-21 (step `floorplan-diff`)
 
 ## Follow-ups (non-blocking review findings, ideas)
 - Renamed from Floorplan to Sightlines on 2026-12-23 (ADR-007). The step `floorplan-diff` of agent-gates still runs `dotnet floorplan` and reads `floorplan.json`: it has to follow.
-- M7: `analyze` goes on with the output of an earlier build when the build fails. It should end with an error; the gate looks for that itself now.
+- Done on 2026-12-23 (ADR-008), not released: `analyze` ends with 1 when its build fails, and reads the `sightlines.json` of the current directory for a solution below it.
+- ADR-008 review, there before: when no project can be analyzed, the message with the build's output goes to the console as it is (`Program.fs`), unlike diagnostics.
+- ADR-008 review, there before, not tried: an assembly only has to exist, so a project that the solution does not build (`Build Project="false"`, or a committed `bin`) can be analyzed from old code with exit code 0.
 - M7: findings name the module only in the message. A property for it would let the gate tell two modules of one file apart.
 - 00 §2 conformance deferred by ADR-001: Fantomas check and `TreatWarningsAsErrors=true` across the existing code.
 - License: MIT, chosen by the owner on 2026-12-23.

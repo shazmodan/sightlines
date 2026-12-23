@@ -28,7 +28,7 @@ type Outcome =
     { Model: AnalysisModel
       /// What was written: the site's index.html or the JSON file.
       Written: string
-      /// Some projects failed to load or build (plan risk 10): the run is reported as failed.
+      /// The build failed, or some projects failed to load (plan risk 10): the run is reported as failed.
       HadFailures: bool }
 
 let private toProject (index: SolutionIndex) (p: LoadedProject) : Project =
@@ -52,10 +52,12 @@ let private failureDiagnostic (f: LoadFailure) =
       Location = None }
 
 /// The failed build's output, once for the solution rather than with every project that was not built.
-let private buildDiagnostic (output: string) =
+let private buildDiagnostic (built: bool) (output: string) =
+    let stale = if built then ", so results can come from an earlier build and be out of date" else ""
+
     { Severity = DiagnosticSeverity.Error
       Code = "build-failed"
-      Message = $"The build failed:\n{output}"
+      Message = $"The build failed{stale}:\n{output}"
       ProjectId = None
       Location = None }
 
@@ -141,7 +143,7 @@ let buildModel (log: string -> unit) (store: Caching.Store) (catalogs: string li
             Layout = layout
             Presentation = presentation
             Diagnostics =
-                (solution.BuildOutput |> Option.map buildDiagnostic |> Option.toList)
+                (solution.BuildOutput |> Option.map (buildDiagnostic solution.Built) |> Option.toList)
                 @ (solution.Failures |> List.map failureDiagnostic)
                 @ structure.Diagnostics
                 @ effects.Diagnostics }
@@ -162,38 +164,50 @@ let readConfig (path: string) : Result<Sightlines.Diff.Config, string> =
             Error $"Could not read {path}: {e.Message}"
 
 /// The folder of the solution a path names: the file's folder, the folder itself, or the current one.
-let private solutionFolder (path: string option) =
+let private solutionFolder (current: string) (path: string option) =
     match path with
     | Some p when File.Exists p -> Path.GetDirectoryName(Path.GetFullPath p)
     | Some p when Directory.Exists p -> Path.GetFullPath p
-    | _ -> Environment.CurrentDirectory
+    | _ -> current
 
-/// The analyze options with sightlines.json applied (plan section 4): --config, else sightlines.json in the
-/// solution's folder when there is one. Its projects to exclude join --exclude; its catalog files, relative to
-/// its folder, join --catalog.
-let withConfig (options: AnalyzeOptions) : Result<AnalyzeOptions, string> =
-    let file =
-        match options.Config with
-        | Some c -> Some(Path.GetFullPath c)
-        | None ->
-            let f = Path.Combine(solutionFolder options.Path, "sightlines.json")
-            if File.Exists f then Some f else None
+/// Whether a path is below a folder, as they are written (links are not followed).
+let private isBelow (folder: string) (path: string) =
+    let inside = folder.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar) + string Path.DirectorySeparatorChar
+    let comparison = if OperatingSystem.IsWindows() then StringComparison.OrdinalIgnoreCase else StringComparison.Ordinal
+    path.StartsWith(inside, comparison)
 
-    match file with
+/// The sightlines.json that applies: --config, else the one in the solution's folder, else the one in the `current`
+/// directory when the solution is below it (the top of a repository, ADR-008).
+let private configFileIn (current: string) (options: AnalyzeOptions) =
+    match options.Config with
+    | Some c -> Some(Path.GetFullPath c)
+    | None ->
+        let current = Path.GetFullPath current
+        let folder = solutionFolder current options.Path
+
+        // Not for a solution elsewhere: another repository's file would leave its projects out.
+        folder :: (if isBelow current folder then [ current ] else [])
+        |> List.map (fun d -> Path.Combine(d, "sightlines.json"))
+        |> List.tryFind File.Exists
+
+/// The analyze options with sightlines.json applied (plan section 4, configFileIn). Its projects to exclude join
+/// --exclude; its catalog files, relative to its folder, join --catalog. Says to `log` which file that is.
+let withConfigIn (current: string) (log: string -> unit) (options: AnalyzeOptions) : Result<AnalyzeOptions, string> =
+    match configFileIn current options with
     | None -> Ok options
     | Some f ->
+        log $"Applying the configuration {Sightlines.Diff.Report.safe f}"
+
         readConfig f
         |> Result.bind (fun c ->
             let folder = Path.GetDirectoryName f
-            let inside = folder.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar) + string Path.DirectorySeparatorChar
 
             // A catalog file named by the analyzed repository's sightlines.json must be in that file's folder or
             // below: not rooted (a drive, a UNC share) and not out of it through "..". --catalog is the user's own.
             let resolve (x: string) =
                 let full = Path.GetFullPath(Path.Combine(folder, x))
-                let comparison = if OperatingSystem.IsWindows() then StringComparison.OrdinalIgnoreCase else StringComparison.Ordinal
 
-                if Path.IsPathRooted x || x.StartsWith "\\" || x.StartsWith "//" || not (full.StartsWith(inside, comparison)) then
+                if Path.IsPathRooted x || x.StartsWith "\\" || x.StartsWith "//" || not (isBelow folder full) then
                     Error(Sightlines.Diff.Report.safe $"{Path.GetFileName f}: the catalog \"{x}\" must be a path in the file's folder or below it.")
                 else
                     Ok full
@@ -207,6 +221,10 @@ let withConfig (options: AnalyzeOptions) : Result<AnalyzeOptions, string> =
                     { options with
                         Exclude = options.Exclude @ c.Exclude
                         Catalogs = options.Catalogs @ (resolved |> List.choose (function Ok p -> Some p | Error _ -> None)) })
+
+/// withConfigIn, with the current directory of the process and without a log.
+let withConfig (options: AnalyzeOptions) : Result<AnalyzeOptions, string> =
+    withConfigIn Environment.CurrentDirectory ignore options
 
 let private loadOptionsOf (options: AnalyzeOptions) =
     { Configuration = options.Configuration
@@ -259,11 +277,11 @@ let private runConfigured (log: string -> unit) (options: AnalyzeOptions) : Resu
             Ok
                 { Model = model
                   Written = Path.GetFullPath written
-                  HadFailures = not solution.Failures.IsEmpty }
+                  HadFailures = solution.BuildOutput.IsSome || not solution.Failures.IsEmpty }
 
 /// `sightlines analyze` of one solution, with its sightlines.json applied (withConfig).
 let run (log: string -> unit) (options: AnalyzeOptions) : Result<Outcome, string> =
-    withConfig options |> Result.bind (runConfigured log)
+    withConfigIn Environment.CurrentDirectory log options |> Result.bind (runConfigured log)
 
 /// `sightlines render`: the website of a model file, with the source links of --source-url (and none without it,
 /// whatever the file says). Reads JSON only and runs nothing (plan section 5). The site's index.html or the file.
@@ -504,16 +522,24 @@ let runLandscape (log: string -> unit) (options: AnalyzeOptions) (found: Discove
         | Error e -> Error e
 
 /// Diagnostics as printed after a run: errors in full; warnings of one kind up to `perCode`, then how many more
-/// there are. Every one is in the output (the site's diagnostics, the JSON model).
+/// there are. Every one is in the output (the site's diagnostics, the JSON model). Messages can quote the analyzed
+/// repository (its build's output): control characters are escaped, and later lines marked, so that none of them can
+/// start with a CI command such as "::error::".
 let consoleDiagnostics (perCode: int) (diagnostics: Diagnostic list) : string list =
     let severity (d: Diagnostic) = Json.unionName d.Severity
+
+    let print (d: Diagnostic) =
+        d.Message.Split('\n')
+        |> Array.map (fun l -> Sightlines.Diff.Report.safe (l.TrimEnd '\r'))
+        |> String.concat "\n  | "
+        |> fun message -> $"{severity d}: {message}"
 
     diagnostics
     |> List.filter (fun d -> d.Severity <> DiagnosticSeverity.Info)
     |> List.groupBy (fun d -> d.Severity = DiagnosticSeverity.Error, d.Code)
     |> List.collect (fun ((isError, code), ds) ->
         if isError || ds.Length <= perCode then
-            ds |> List.map (fun d -> $"{severity d}: {d.Message}")
+            ds |> List.map print
         else
-            (ds |> List.truncate perCode |> List.map (fun d -> $"{severity d}: {d.Message}"))
+            (ds |> List.truncate perCode |> List.map print)
             @ [ $"{severity ds.Head}: ... and {ds.Length - perCode} more like these ({code}); the output lists them all." ])

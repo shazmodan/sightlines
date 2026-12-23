@@ -163,7 +163,7 @@ let private loadSolution (options: LoadOptions) (input: string option) : Result<
 
         Progress.report (if prepared.ExitCode = 0 then "Locating MSBuild" else "The build failed; locating MSBuild to load what did build")
 
-        // A failed build is not fatal: projects that did build are still analyzed (plan risk 10).
+        // A failed build does not end the analysis: projects that have an assembly are still analyzed (plan risk 10).
         let buildFailed = prepared.ExitCode <> 0
 
         let tools =
@@ -294,7 +294,14 @@ let private loadSolution (options: LoadOptions) (input: string option) : Result<
                         |> List.filter (fun p -> not (selected |> List.exists (fun s -> s.Path = p.Path)))
                         |> List.map (fun p -> p.Name)
                       Failures = failures
-                      BuildOutput = if buildFailed && not notBuilt.IsEmpty then Some(prepared.Output.Trim()) else None }
+                      Built = options.Build
+                      // Every project can have an assembly, from an earlier build. That is only what was asked for
+                      // with --no-build, where the command that failed is a restore.
+                      BuildOutput =
+                        if buildFailed && (options.Build || not notBuilt.IsEmpty) then
+                            Some(prepared.Output.Trim())
+                        else
+                            None }
 
 /// Builds (or restores) the solution or project, evaluates its projects with MSBuild and returns them, leaving the
 /// process environment as it was.

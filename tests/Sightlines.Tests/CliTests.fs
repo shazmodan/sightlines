@@ -213,6 +213,91 @@ let tests =
                   Expect.equal outcome.Model.SchemaVersion AnalysisModel.CurrentSchemaVersion "schema version"
           }
 
+          test "a failed build is a failure, also when an earlier build left its assemblies" {
+              let root = Path.Combine(Path.GetTempPath(), "sightlines-stale-" + string (Guid.NewGuid()))
+              // A folder of its own, so that root is a folder of solutions too.
+              let folder = Path.Combine(root, "Stale")
+              Directory.CreateDirectory folder |> ignore
+
+              let write (name: string) (text: string) =
+                  let file = Path.Combine(folder, name)
+                  Directory.CreateDirectory(Path.GetDirectoryName file) |> ignore
+                  File.WriteAllText(file, text)
+
+              let solution = Path.Combine(folder, "Stale.slnx")
+
+              // The repo's SDK, as in the test below.
+              write "global.json" (File.ReadAllText(Path.Combine(ArchitectureTests.repoRoot, "global.json")))
+              for project in [ "Lib/Lib.csproj"; "Other/Other.csproj" ] do
+                  write project """<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework></PropertyGroup></Project>"""
+
+              write "Stale.slnx" """<Solution><Project Path="Lib/Lib.csproj" /><Project Path="Other/Other.csproj" /></Solution>"""
+              write "Lib/Lib.cs" "public class Lib { public int X() => 1; }"
+
+              let out = Path.Combine(root, "out")
+
+              let run (path: string) (more: string list) =
+                  // A run that writes nothing must not be taken for the one before it.
+                  if Directory.Exists out then Directory.Delete(out, true)
+
+                  [ "analyze"; path; "--format"; "json"; "-o"; out; "--no-cache"; "--silent" ] @ more
+                  |> List.toArray
+                  |> Program.main
+
+              let analyze (more: string list) =
+                  let code = run solution more
+                  let model = Json.deserialize (File.ReadAllText(Path.Combine(out, "sightlines.json")))
+                  code, model.Projects.Length, model.Diagnostics |> List.filter (fun d -> d.Code = "build-failed")
+
+              try
+                  Expect.equal (analyze []) (0, 2, []) "it builds"
+
+                  write "Lib/Lib.cs" "public class Lib { public int X() => \"not a number\"; }"
+                  let code, projects, failed = analyze []
+                  Expect.equal code 1 "the build failed"
+                  Expect.equal projects 2 "what the earlier build left is still analyzed"
+
+                  match failed with
+                  | [ d ] ->
+                      Expect.equal d.Severity DiagnosticSeverity.Error "an error"
+                      Expect.stringContains d.Message "CS0029" "with the compiler's error"
+                      Expect.stringContains d.Message "out of date" "and what that means for the results"
+                  | other -> failtestf "one build-failed diagnostic expected: %A" other
+
+                  Expect.equal (analyze [ "--no-build" ]) (0, 2, []) "--no-build asks for the earlier build"
+
+                  Expect.equal (run root []) 1 "a folder of solutions fails with it"
+                  Expect.isTrue (File.Exists(Path.Combine(out, "solutions", "stale", "sightlines.json"))) "and has the model of the earlier build"
+
+                  // The restore of the solution fails, while its project still loads.
+                  write "Directory.Solution.targets" """<Project><Target Name="Refuse" BeforeTargets="Restore"><Error Code="TEST0001" Text="no restore" /></Target></Project>"""
+                  Expect.notEqual (Sightlines.ProjectLoading.Build.restore solution).ExitCode 0 "the restore fails"
+                  Expect.equal (analyze [ "--no-build" ]) (0, 2, []) "which --no-build does not count"
+
+                  // With an assembly missing it is an error, but not one about an earlier build.
+                  Directory.Delete(Path.Combine(folder, "Other", "bin"), true)
+
+                  match analyze [ "--no-build" ] with
+                  | 1, 1, [ d ] -> Expect.stringStarts d.Message "The build failed:\n" "nothing about an earlier build"
+                  | other -> failtestf "exit code 1, one project and one diagnostic expected: %A" other
+              finally
+                  try Directory.Delete(root, true) with _ -> ()
+          }
+
+          test "a diagnostic cannot start a line of the console with a CI command" {
+              let d =
+                  { Severity = DiagnosticSeverity.Error
+                    Code = "build-failed"
+                    Message = "The build failed:\r\n::error::forged\n  ::stop-commands::x\u001b[2J"
+                    ProjectId = None
+                    Location = None }
+
+              Expect.equal
+                  (Pipeline.consoleDiagnostics 3 [ d ])
+                  [ "error: The build failed:\n  | ::error::forged\n  |   ::stop-commands::x\\u001B[2J" ]
+                  "later lines are marked, control characters escaped"
+          }
+
           test "prints a failed build once, not with every project" {
               let root = Path.Combine(Path.GetTempPath(), "sightlines-broken-" + string (Guid.NewGuid()))
 
