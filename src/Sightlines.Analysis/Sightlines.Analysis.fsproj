@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Language-neutral effect analysis: exit points, entry points, routes and traces over the call graph.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Input.fs" />
+    <Compile Include="Attribution.fs" />
+    <Compile Include="Purity.fs" />
+    <Compile Include="Values.fs" />
+    <Compile Include="Summaries.fs" />
+    <Compile Include="Wcf.fs" />
+    <Compile Include="Queries.fs" />
+    <Compile Include="DynamicSites.fs" />
+    <Compile Include="EfContexts.fs" />
+    <Compile Include="ExitPoints.fs" />
+    <Compile Include="Taint.fs" />
+    <Compile Include="PlatformRouting.fs" />
+    <Compile Include="Configured.fs" />
+    <Compile Include="EffectAnalysis.fs" />
+    <Compile Include="EntryPoints.fs" />
+    <Compile Include="RouteRecovery.fs" />
+    <Compile Include="Symbolic.fs" />
+    <Compile Include="FrameworkRouting.fs" />
+    <Compile Include="EntryPointAnalysis.fs" />
+    <Compile Include="Traces.fs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Sightlines.Model\Sightlines.Model.fsproj" />
+    <ProjectReference Include="..\Sightlines.IL\Sightlines.IL.fsproj" />
+    <ProjectReference Include="..\Sightlines.Catalog\Sightlines.Catalog.fsproj" />
+    <ProjectReference Include="..\Sightlines.Structure\Sightlines.Structure.fsproj" />
+  </ItemGroup>
+</Project>

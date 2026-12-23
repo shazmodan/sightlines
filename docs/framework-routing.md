@@ -3,7 +3,7 @@
 Date: 2026-11-15. Results: `tests/golden/frameworks.entry-points.txt`.
 
 Gap 1 of the earlier status was that routing written inside a dependency was not followed. It is now, by a
-symbolic interpreter (`src/Floorplan.Analysis/Symbolic.fs`) that knows no framework.
+symbolic interpreter (`src/Sightlines.Analysis/Symbolic.fs`) that knows no framework.
 
 ## How it works
 
@@ -224,7 +224,7 @@ handed the request and answering nothing, is not reported as a handler no reques
   reports comes from such registrations alone. An application that reads requests in a loop of its own (an
   `HttpListener`, a socket) routes them in its own code, which the static scan reads; running its endless loop
   spent the whole step budget (1.5 million steps for `CSharp.Switch` and `Routing.Records`) for nothing.
-- The models are tested one at a time in `tests/Floorplan.Tests/SymbolicTests.fs`, over the functions of
+- The models are tested one at a time in `tests/Sightlines.Tests/SymbolicTests.fs`, over the functions of
   `SymbolicSamples.fs` compiled into the test assembly.
-- Debugging aids: `FLOORPLAN_DEBUG=1` (or `2`) traces the run; `FLOORPLAN_DEBUG_METHOD=<name>` traces every
+- Debugging aids: `SIGHTLINES_DEBUG=1` (or `2`) traces the run; `SIGHTLINES_DEBUG_METHOD=<name>` traces every
   instruction of matching methods.

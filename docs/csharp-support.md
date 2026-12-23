@@ -5,7 +5,7 @@ other), `tests/fixtures/CSharp` (routing in C#) and `Shop.Storage` in `tests/fix
 
 ## Done: structure analysis
 
-`Floorplan.Structure.CSharp` is the Roslyn-based `IStructureAnalyzer` (plan section 3.5). C# projects now have full
+`Sightlines.Structure.CSharp` is the Roslyn-based `IStructureAnalyzer` (plan section 3.5). C# projects now have full
 support instead of appearing as one limited-support node.
 
 - **Units are namespaces** (open decision 1 in the plan, decided 2026-11-17). Each namespace that declares a
@@ -39,8 +39,8 @@ support instead of appearing as one limited-support node.
   not from a workspace, and is cached per project like the F# results. Compile errors are reported as warnings
   (`structure.compile-error`) and leave the result uncached.
 
-The architecture test now also keeps Roslyn and `*.CSharp` projects out of `Floorplan.Analysis`,
-`Floorplan.Layout` and `Floorplan.Rendering`.
+The architecture test now also keeps Roslyn and `*.CSharp` projects out of `Sightlines.Analysis`,
+`Sightlines.Layout` and `Sightlines.Rendering`.
 
 ## Done: entry points and C# compiler output
 
@@ -58,7 +58,7 @@ net10.0 with the same golden results (`tests/golden/csharp.entry-points.txt`):
 Most of what C# emits needed no new code: it is either shared by every .NET compiler (delegates through `ldftn`,
 async state machines, iterators) or made of platform calls the analysis reads anyway (`String.op_Equality` in
 string switches, array length and element access in list patterns, `string.Format`).
-`Floorplan.IL.Codegen.CSharp` holds what is Roslyn's own:
+`Sightlines.IL.Codegen.CSharp` holds what is Roslyn's own:
 
 - **Delegate caches.** Roslyn caches the delegate for a lambda (`<>c.<>9__0_1`) or a static method group
   (`<>O.<0>__Name`) in a static field and creates it only when the field is null. The symbolic run read such a

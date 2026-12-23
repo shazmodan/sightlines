@@ -8,7 +8,10 @@
     <WarnOn>3390;$(WarnOn)</WarnOn>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <Version>0.1.0</Version>
-    <Authors>Floorplan contributors</Authors>
+    <Authors>Sightlines contributors</Authors>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/shazmodan/sightlines</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/shazmodan/sightlines</RepositoryUrl>
   </PropertyGroup>
   <ItemGroup Condition="'$(MSBuildProjectExtension)' == '.fsproj'">
     <PackageReference Include="FSharp.Core" />

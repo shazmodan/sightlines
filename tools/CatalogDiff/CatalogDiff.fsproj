@@ -13,7 +13,7 @@
     <PackageReference Include="Mono.Cecil" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\src\Floorplan.IL\Floorplan.IL.fsproj" />
-    <ProjectReference Include="..\..\src\Floorplan.Catalog\Floorplan.Catalog.fsproj" />
+    <ProjectReference Include="..\..\src\Sightlines.IL\Sightlines.IL.fsproj" />
+    <ProjectReference Include="..\..\src\Sightlines.Catalog\Sightlines.Catalog.fsproj" />
   </ItemGroup>
 </Project>

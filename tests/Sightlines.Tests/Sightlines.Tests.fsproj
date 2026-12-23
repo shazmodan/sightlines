@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="ModelTests.fs" />
+    <Compile Include="ArchitectureTests.fs" />
+    <Compile Include="Fixtures.fs" />
+    <Compile Include="ProjectLoadingTests.fs" />
+    <Compile Include="StructureTests.fs" />
+    <Compile Include="LayoutTests.fs" />
+    <Compile Include="Browser.fs" />
+    <Compile Include="SiteChecks.fs" />
+    <Compile Include="CliTests.fs" />
+    <Compile Include="ILTests.fs" />
+    <Compile Include="CatalogTests.fs" />
+    <Compile Include="Golden.fs" />
+    <Compile Include="ExitPointTests.fs" />
+    <Compile Include="RenderingTests.fs" />
+    <Compile Include="EntryPointTests.fs" />
+    <Compile Include="NoiseAndTraceTests.fs" />
+    <Compile Include="FrameworkTests.fs" />
+    <Compile Include="CSharpTests.fs" />
+    <Compile Include="SchemaTests.fs" />
+    <Compile Include="RenderCommandTests.fs" />
+    <Compile Include="C4Tests.fs" />
+    <Compile Include="LandscapeTests.fs" />
+    <Compile Include="LibraryPayloadTests.fs" />
+    <Compile Include="SymbolicSamples.fs" />
+    <Compile Include="SymbolicTests.fs" />
+    <Compile Include="PurityTests.fs" />
+    <Compile Include="DiffTests.fs" />
+    <Compile Include="Main.fs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Expecto" />
+    <PackageReference Include="Expecto.FsCheck" />
+    <PackageReference Include="JsonSchema.Net" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Sightlines.Model\Sightlines.Model.fsproj" />
+    <ProjectReference Include="..\..\src\Sightlines.ProjectLoading\Sightlines.ProjectLoading.fsproj" />
+    <ProjectReference Include="..\..\src\Sightlines.Structure.FSharp\Sightlines.Structure.FSharp.fsproj" />
+    <ProjectReference Include="..\..\src\Sightlines.Structure.CSharp\Sightlines.Structure.CSharp.fsproj" />
+    <ProjectReference Include="..\..\src\Sightlines.Layout\Sightlines.Layout.fsproj" />
+    <ProjectReference Include="..\..\src\Sightlines.Architecture\Sightlines.Architecture.fsproj" />
+    <ProjectReference Include="..\..\src\Sightlines.Rendering\Sightlines.Rendering.fsproj" />
+    <ProjectReference Include="..\..\src\Sightlines.Cli\Sightlines.Cli.fsproj" />
+    <ProjectReference Include="..\..\src\Sightlines.Diff\Sightlines.Diff.fsproj" />
+    <ProjectReference Include="..\..\src\Sightlines.IL.Codegen.FSharp\Sightlines.IL.Codegen.FSharp.fsproj" />
+    <ProjectReference Include="..\..\src\Sightlines.IL.Codegen.CSharp\Sightlines.IL.Codegen.CSharp.fsproj" />
+    <ProjectReference Include="..\..\src\Sightlines.Catalog\Sightlines.Catalog.fsproj" />
+    <ProjectReference Include="..\..\src\Sightlines.Analysis\Sightlines.Analysis.fsproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,25 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Sightlines.Analysis/Sightlines.Analysis.fsproj" />
+    <Project Path="src/Sightlines.Architecture/Sightlines.Architecture.fsproj" />
+    <Project Path="src/Sightlines.Catalog/Sightlines.Catalog.fsproj" />
+    <Project Path="src/Sightlines.Diff/Sightlines.Diff.fsproj" />
+    <Project Path="src/Sightlines.Cli/Sightlines.Cli.fsproj" />
+    <Project Path="src/Sightlines.IL.Codegen.CSharp/Sightlines.IL.Codegen.CSharp.fsproj" />
+    <Project Path="src/Sightlines.IL.Codegen.FSharp/Sightlines.IL.Codegen.FSharp.fsproj" />
+    <Project Path="src/Sightlines.IL/Sightlines.IL.fsproj" />
+    <Project Path="src/Sightlines.Layout/Sightlines.Layout.fsproj" />
+    <Project Path="src/Sightlines.Model/Sightlines.Model.fsproj" />
+    <Project Path="src/Sightlines.ProjectLoading/Sightlines.ProjectLoading.fsproj" />
+    <Project Path="src/Sightlines.Rendering/Sightlines.Rendering.fsproj" />
+    <Project Path="src/Sightlines.Structure.CSharp/Sightlines.Structure.CSharp.fsproj" />
+    <Project Path="src/Sightlines.Structure.FSharp/Sightlines.Structure.FSharp.fsproj" />
+    <Project Path="src/Sightlines.Structure/Sightlines.Structure.fsproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Sightlines.Tests/Sightlines.Tests.fsproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/CatalogDiff/CatalogDiff.fsproj" />
+  </Folder>
+</Solution>

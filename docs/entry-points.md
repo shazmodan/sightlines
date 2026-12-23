@@ -2,10 +2,10 @@
 
 An entry point is where something outside the application starts code in it: an HTTP request, a message, a host
 starting a service, a timer, or the process itself. Every entry point in the model (`entryPoints` in
-`floorplan-model.schema.json`, schema 7 and later) names the **detector** that found it and a **confidence**.
+`sightlines-model.schema.json`, schema 7 and later) names the **detector** that found it and a **confidence**.
 
 Detectors read compiled IL and catalog rules (`catalogs/*.json`). None of them names a web framework's types in
-Floorplan's code: frameworks are described by catalog rules or followed by running their code symbolically
+Sightlines' code: frameworks are described by catalog rules or followed by running their code symbolically
 (plan §10; the architecture test "no framework names in src" enforces this).
 
 ## Confidence
@@ -13,10 +13,10 @@ Floorplan's code: frameworks are described by catalog rules or followed by runni
 | Confidence | Meaning |
 | --- | --- |
 | high | A registration, attribute or type structure the platform itself uses names the handler, and the route is complete. |
-| medium | The handler is certain but the route is partial (a prefix from a caller, a pattern parameter Floorplan could not read), or the routing was recovered from code rather than read from a registration. |
+| medium | The handler is certain but the route is partial (a prefix from a caller, a pattern parameter Sightlines could not read), or the routing was recovered from code rather than read from a registration. |
 | low | The handler was found but nothing about how it is reached could be resolved. |
 
-`confidenceOf` in `src/Floorplan.Analysis/EntryPointAnalysis.fs` is the rule:
+`confidenceOf` in `src/Sightlines.Analysis/EntryPointAnalysis.fs` is the rule:
 
 - `main` and `hosted-service` read the program's structure: always high.
 - `route-literal`, `route-table` and `framework-routing` recover routing from code (comparisons of request data, a
@@ -51,7 +51,7 @@ Floorplan's code: frameworks are described by catalog rules or followed by runni
 - Routes built at run time from configuration or a database are not found; their handlers may appear as
   `route-literal` or not at all.
 - Reflection-based registration that no catalog rule describes (a custom `IEndpointRouteBuilder` extension in a
-  dependency Floorplan cannot read, assemblies loaded at run time) is missed.
+  dependency Sightlines cannot read, assemblies loaded at run time) is missed.
 - A symbolic run that runs out of budget in a library's setup code gives `framework-routing` entries a partial
   route, or none.
 - `route-literal` can report a branch on request data that is not routing (a content-type check) as an entry

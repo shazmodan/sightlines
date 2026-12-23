@@ -5,9 +5,9 @@ artifacts/
 *.nupkg
 *.snupkg
 
-# Floorplan output
-floorplan-out/
-*.floorplan-cache/
+# Sightlines output
+sightlines-out/
+*.sightlines-cache/
 
 # IDE and editor
 .vs/
@@ -34,7 +34,7 @@ Thumbs.db
 .DS_Store
 *.actual
 
-# Local projects to try Floorplan on
+# Local projects to try Sightlines on
 /demo_project/
 /demo_project2/
 /demo_project3/

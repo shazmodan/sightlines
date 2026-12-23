@@ -1,16 +1,17 @@
-# Floorplan
+# Sightlines
 
-[![CI](https://github.com/shazmodan/floorplan/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/shazmodan/floorplan/actions/workflows/ci.yml)
+[![CI](https://github.com/shazmodan/sightlines/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/shazmodan/sightlines/actions/workflows/ci.yml)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/shazmodan)
 
-Floorplan is a code visualizer for .NET solutions, F# first. Rooms are the modules, the openings between
-rooms are the dependencies, and the doors to the outside are the entry and exit points.
+Sightlines is a code visualizer for .NET solutions, F# first. A sightline is what you can see through a building
+from where you stand: here the rooms are the modules, the openings between them are the dependencies, and the
+doors to the outside are the entry and exit points. It was called Floorplan before its first release.
 
 ```
-floorplan analyze MyApp.sln
+sightlines analyze MyApp.sln
 ```
 
-writes a static website to `./floorplan-out` that shows:
+writes a static website to `./sightlines-out` that shows:
 
 1. **The module graph**: which modules depend on which, grouped by project, with a project graph above it.
    Dependencies between projects are drawn once per pair of projects (select a module to see its own), and
@@ -37,29 +38,29 @@ writes a static website to `./floorplan-out` that shows:
    workspace, `workspace.dsl`, to open in Structurizr or export to PlantUML or Mermaid with its tools; `workspace.json`
    beside it holds the website's layout, which Structurizr Lite merges in.
 
-Floorplan knows no web framework. It reads the compiled code of the solution and its dependencies and follows it
+Sightlines knows no web framework. It reads the compiled code of the solution and its dependencies and follows it
 down to the .NET primitives that actually touch the network, the disk or a database. A versioned, data-driven
-[boundary catalog](src/Floorplan.Catalog/catalogs) says which primitives those are. Every result keeps its
+[boundary catalog](src/Sightlines.Catalog/catalogs) says which primitives those are. Every result keeps its
 evidence (the call path or the conditions behind it), so it can be checked by hand. See
 [floorplan-implementation-plan.md](floorplan-implementation-plan.md) for the design.
 
 ## Install
 
 ```
-dotnet pack src/Floorplan.Cli -c Release -o nupkg
-dotnet tool install --global Floorplan --add-source ./nupkg
+dotnet pack src/Sightlines.Cli -c Release -o nupkg
+dotnet tool install --global Sightlines --add-source ./nupkg
 ```
 
-Floorplan runs on the newest installed .NET runtime (10 or later) and analyzes projects that target .NET 8 and
-later. The solution must build: Floorplan runs `dotnet build` (Debug) first and reads the built assemblies and
+Sightlines runs on the newest installed .NET runtime (10 or later) and analyzes projects that target .NET 8 and
+later. The solution must build: Sightlines runs `dotnet build` (Debug) first and reads the built assemblies and
 their PDBs.
 
 ## Usage
 
 ```
-floorplan analyze [<path/to/App.sln>]    default: the solution in the current directory
-floorplan analyze <path/to/folder>       a folder of solutions, analyzed as one landscape (below)
-      [-o|--output <dir>]            default ./floorplan-out
+sightlines analyze [<path/to/App.sln>]    default: the solution in the current directory
+sightlines analyze <path/to/folder>       a folder of solutions, analyzed as one landscape (below)
+      [-o|--output <dir>]            default ./sightlines-out
       [--include <project,...>]      analyze only these projects and what they reference
       [--exclude <project,...>]
       [--solutions <name,...>]       in a folder of solutions: only these, nested ones too
@@ -71,7 +72,7 @@ floorplan analyze <path/to/folder>       a folder of solutions, analyzed as one 
       [--format site|json]           default site; json writes the analysis model
       [--single-file]                one self-contained HTML file (without workspace.dsl)
       [--catalog <file>]             additional catalog rules, e.g. an in-house library as a boundary
-      [--config <file>]              floorplan.json (below); default: the one in the solution's folder, if any
+      [--config <file>]              sightlines.json (below); default: the one in the solution's folder, if any
       [--show <category,...>]        include categories hidden by default (environment, nondeterminism)
       [--no-build]
       [--restore]                    packages are always restored (by the build, or alone with --no-build)
@@ -81,15 +82,15 @@ floorplan analyze <path/to/folder>       a folder of solutions, analyzed as one 
 ```
 
 ```
-floorplan render <model.json>            the website of a model written by --format json
-      [-o|--output <dir>]            default ./floorplan-out (with --single-file, a file)
+sightlines render <model.json>            the website of a model written by --format json
+      [-o|--output <dir>]            default ./sightlines-out (with --single-file, a file)
       [--single-file]
       [--source-url <https://...>]   link locations to the source: the solution's folder at a commit,
                                      e.g. https://github.com/<owner>/<repo>/blob/<commit>/
-floorplan schema                         print the JSON Schema of the model (schemas/floorplan-model.schema.json)
-floorplan diff <old.json> <new.json>     what a change did to the architecture (rules below)
+sightlines schema                         print the JSON Schema of the model (schemas/sightlines-model.schema.json)
+sightlines diff <old.json> <new.json>     what a change did to the architecture (rules below)
       [--format text|json|sarif]     default text
-      [--config <file>]              floorplan.json; default: the one in the new model's solution folder,
+      [--config <file>]              sightlines.json; default: the one in the new model's solution folder,
                                      else in the current directory; without one, no layer or pure rules
       [-o|--output <file>]           default: standard output
 ```
@@ -102,11 +103,11 @@ Source links are made only for files under the solution's folder, and only to an
 The website is plain HTML, CSS and JavaScript with no network access; it opens by double-clicking `index.html`.
 The exit code is 1 when some project could not be analyzed; the others are still reported.
 
-While it runs, Floorplan writes each step to stderr with the time since the start: each project built, loaded,
+While it runs, Sightlines writes each step to stderr with the time since the start: each project built, loaded,
 compiled and analyzed. On a terminal, a spinner line under the steps shows how long the current one has taken.
 `--quiet` writes only errors and the path of the output, `--silent` nothing at all.
 
-### Comparing two models: `floorplan diff`
+### Comparing two models: `sightlines diff`
 
 `diff` compares two models of one solution, written by `analyze --format json` before and after a change, and
 reports what the change introduced, and every layer violation and effect in a module declared pure (the two
@@ -128,9 +129,9 @@ solution's folder, with a fingerprint made of the rule and the modules.
 | [FP021](docs/rules/FP021.md) | warning | an entry point removed |
 | [FP030](docs/rules/FP030.md) | note | a module added or removed |
 
-### `floorplan.json`
+### `sightlines.json`
 
-An optional file in the solution's folder. Every property is optional; anything Floorplan does not know is an
+An optional file in the solution's folder. Every property is optional; anything Sightlines does not know is an
 error, not ignored. `*` in a pattern matches any text, dots included.
 
 ```json
@@ -150,7 +151,7 @@ for `analyze`; catalog paths are relative to the file and must stay in its folde
 
 ### A folder of solutions
 
-`floorplan analyze C:\Projects`, where `C:\Projects` has no solution of its own but folders that do
+`sightlines analyze C:\Projects`, where `C:\Projects` has no solution of its own but folders that do
 (`SystemA\SystemA.sln`, `SystemB\SystemB.slnx`), analyzes each solution as a system of one landscape
 ([docs/landscape-plan.md](docs/landscape-plan.md)). Build output, `node_modules` and hidden folders are skipped,
 and a solution inside another solution's folder (a `samples` solution) belongs to that system: it is listed, and
@@ -175,7 +176,7 @@ A call is matched to another system when the code says so: a message to a queue 
 consumes through the same library (also gRPC, WCF and Orleans calls); an HTTP call to one of the other system's
 routes whose URL's host names that system or one of its applications (`billing-api.internal` names Billing); or a
 call to a route only one other system has, which is drawn dashed as probable, since two deployments can run the
-same route. For hosts that name nothing, `floorplan.landscape.json` in the analyzed folder can say which system
+same route. For hosts that name nothing, `sightlines.landscape.json` in the analyzed folder can say which system
 they are: `{ "hosts": { "api.contoso.com": "SystemB" } }`. A folder (an absolute path) that more than one system
 uses is shown as one element they share, and so is a database their connection strings name (the same server and
 database, on a server that is not `localhost`, from a connection or an Entity Framework Core context's
@@ -186,7 +187,7 @@ holds the landscape as a Structurizr workspace, its probable relationships dashe
 landscape and every solution's site are one HTML file (a solution's site is the file with `?solution=<slug>`),
 without `workspace.dsl`; a landscape of more than 64 MB is refused, to be written as a folder.
 
-Results are cached per project and per dependency assembly in `FLOORPLAN_CACHE` (by default the local
+Results are cached per project and per dependency assembly in `SIGHTLINES_CACHE` (by default the local
 application data folder), so a second run is about twice as fast.
 
 ## What is found, and how complete it is
@@ -221,26 +222,30 @@ a single node with limited support; their effects are found and attributed to th
 ## Building from source
 
 ```
-dotnet build Floorplan.slnx
-dotnet run --project tests/Floorplan.Tests
-dotnet run --project src/Floorplan.Cli -- analyze tests/fixtures/Routing/Routing.slnx
+dotnet build Sightlines.slnx
+dotnet run --project tests/Sightlines.Tests
+dotnet run --project src/Sightlines.Cli -- analyze tests/fixtures/Routing/Routing.slnx
 ```
 
 Requires the .NET 10 SDK; the test fixtures also need the .NET 8 targeting pack. The fixture applications
 target both net8.0 and net10.0, and the tests check that both give the same golden results (Shop mixes the two
 on purpose; the Oxpecker fixture is net10.0 only, as its package is). Golden files under `tests/golden` change
-only on purpose: set `FLOORPLAN_UPDATE_GOLDEN=1` to rewrite them.
+only on purpose: set `SIGHTLINES_UPDATE_GOLDEN=1` to rewrite them.
 
 | Folder | Contents |
 |---|---|
-| `src/Floorplan.Model` | The analysis model every renderer reads |
-| `src/Floorplan.ProjectLoading` | Solution loading through MSBuild |
-| `src/Floorplan.Structure`, `.Structure.FSharp`, `.Structure.CSharp` | Structure analysis behind a language-neutral interface |
-| `src/Floorplan.IL`, `.IL.Codegen.FSharp`, `.IL.Codegen.CSharp` | IL reading, data flow, control flow, call graph; F# and C# compiler-output recognizers |
-| `src/Floorplan.Catalog` | Boundary catalogs and matching |
-| `src/Floorplan.Analysis` | Exit points, entry points, routes, traces |
-| `src/Floorplan.Layout` | Graph layout |
-| `src/Floorplan.Rendering` | Website and JSON renderers |
-| `src/Floorplan.Cli` | The `floorplan` dotnet tool |
+| `src/Sightlines.Model` | The analysis model every renderer reads |
+| `src/Sightlines.ProjectLoading` | Solution loading through MSBuild |
+| `src/Sightlines.Structure`, `.Structure.FSharp`, `.Structure.CSharp` | Structure analysis behind a language-neutral interface |
+| `src/Sightlines.IL`, `.IL.Codegen.FSharp`, `.IL.Codegen.CSharp` | IL reading, data flow, control flow, call graph; F# and C# compiler-output recognizers |
+| `src/Sightlines.Catalog` | Boundary catalogs and matching |
+| `src/Sightlines.Analysis` | Exit points, entry points, routes, traces |
+| `src/Sightlines.Layout` | Graph layout |
+| `src/Sightlines.Rendering` | Website and JSON renderers |
+| `src/Sightlines.Cli` | The `sightlines` dotnet tool |
 | `tools/CatalogDiff` | Catalog maintenance |
 | `tests/fixtures` | Small solutions, one per routing and effect style |
+
+## License
+
+[MIT](LICENSE)
